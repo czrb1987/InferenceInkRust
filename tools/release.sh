@@ -43,7 +43,7 @@ cp LICENSE-MIT LICENSE-APACHE NOTICE "$out/"
 python3 tools/third_party_licenses.py "$out/THIRD-PARTY-LICENSES.txt"
 cat > "$out/README.txt" <<EOF
 inkling $version: native Rust + Metal inference engine for Inkling 2 Mini
-Apple Silicon (M1 or newer), macOS 14 or newer, 32 GB RAM or more.
+Apple Silicon (M1 or newer), macOS 14 or newer. Tested on 64 GB; 32 GB should be enough (estimate).
 Documentation: https://github.com/czrb1987/InferenceInkRust
 
 1. If macOS blocks the binary after download ("cannot be opened"), clear the quarantine flag once:
