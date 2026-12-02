@@ -110,7 +110,7 @@ async function ask(text) {
   const el = bubble("assistant");
   let details = null, thought = null, answer = document.createTextNode("");
   el.appendChild(answer);
-  let reasoning = "", content = "", started = performance.now(), first = 0, pieces = 0, usage = null;
+  let reasoning = "", content = "", first = 0, pieces = 0, usage = null, finish = null;
   controller = new AbortController();
   setBusy(true);
   status.textContent = "reading the prompt…";
@@ -118,7 +118,10 @@ async function ask(text) {
     const r = await fetch("/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model: modelName, stream: true, stream_options: { include_usage: true }, messages }),
+      // max_tokens: as much as the context allows (the server caps it there); the API default of 1024 can be
+      // spent on the reasoning alone.
+      body: JSON.stringify({ model: modelName, stream: true, stream_options: { include_usage: true },
+                             max_tokens: 1 << 20, messages }),
       signal: controller.signal,
     });
     if (!r.ok) {
@@ -141,7 +144,9 @@ async function ask(text) {
           const j = JSON.parse(data);
           if (j.error) throw new Error(j.error.message || "error");
           if (j.usage) usage = j.usage;
-          const d = j.choices && j.choices[0] && j.choices[0].delta;
+          const choice = j.choices && j.choices[0];
+          if (choice && choice.finish_reason) finish = choice.finish_reason;
+          const d = choice && choice.delta;
           if (!d) continue;
           const follow = nearBottom();
           if (d.reasoning_content) {
@@ -166,6 +171,13 @@ async function ask(text) {
       }
     }
     messages.push({ role: "assistant", content });
+    if (finish === "length") {
+      const note = document.createElement("div");
+      note.className = "error";
+      note.textContent = content ? "(cut short: the context is full or the model repeated itself)"
+                                 : "(no answer: the context is full or the model repeated itself; try New chat)";
+      el.appendChild(note);
+    }
     if (usage && first) {
       const secs = (performance.now() - first) / 1000;
       status.textContent = usage.prompt_tokens + " prompt tokens · " + usage.completion_tokens +

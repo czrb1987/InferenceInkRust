@@ -135,12 +135,21 @@ projections of this conversion (8-bit instead of 4-bit, a 6-bit head); the exper
 ## Requirements
 
 - An Apple Silicon Mac. Developed and measured only on an M1 Max with 64 GB. See the memory section above.
-- Rust (stable) and the Xcode command line tools.
+- macOS 14 (Sonoma) or newer: the shaders use Metal Shading Language 3.1.
+- To build it yourself: Rust and the Xcode command line tools. Or take the prebuilt binary (next section).
 - A checkpoint: the **LM Studio MLX 4-bit conversion of Inkling 2 Mini**
   (`lmstudio-community/Inkling-2-Mini-MLX-4bit`), or the 3-bit `mlx-community/Inkling-2-Mini-oQ3e-mtp`. Other
   conversions use other tensor names and layouts and will not load.
 
 ## Build and run
+
+**Prebuilt:** download `inkling-<version>-macos-arm64.tar.gz` from
+[Releases](https://github.com/czrb1987/InferenceInkRust/releases), unpack it and use `./inkling` in place of
+`target/release/inkling` below. The binary is not notarized: if macOS refuses to open it, run
+`xattr -d com.apple.quarantine ./inkling` once. The archive is built by `tools/release.sh` and carries the
+licenses of every library compiled into it (`THIRD-PARTY-LICENSES.txt`).
+
+**From source:**
 
 ```sh
 cargo build --release

@@ -672,6 +672,8 @@ fn serves_the_chat_page_at_the_root() {
     let page = r.text();
     assert!(page.starts_with("<!doctype html>"));
     assert!(page.contains("/v1/chat/completions"));
+    // Without it the API default (1024 tokens) can end a turn inside the reasoning, with no answer.
+    assert!(page.contains("max_tokens: 1 << 20"));
     // No external resource of any kind.
     assert!(!page.contains("http://") && !page.contains("https://"));
     // The page is GET only, and a rebound Host still cannot read it.

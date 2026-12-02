@@ -26,3 +26,4 @@ __pycache__/
 # local archives and logs of experiments
 *.log
 !bench/**/*.log
+/dist
