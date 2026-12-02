@@ -1,0 +1,54 @@
+Now drawing from 'AC Power'
+== ours short prompt (decode, short context)
+prefill: 24 tokens, 118.7 tok/s (batched, chunk 1024; first call 46.4 tok/s; 34 MB scratch)
+decode: 200 tokens, 68.0 tok/s
+prefill: 24 tokens, 118.7 tok/s (batched, chunk 1024; first call 46.6 tok/s; 34 MB scratch)
+decode: 200 tokens, 69.3 tok/s
+prefill: 24 tokens, 121.9 tok/s (batched, chunk 1024; first call 44.5 tok/s; 34 MB scratch)
+decode: 200 tokens, 69.5 tok/s
+== ours N=512 run 1
+prefill: 512 tokens, 531.9 tok/s (batched, chunk 1024; first call 389.8 tok/s; 694 MB scratch)
+decode: 200 tokens, 67.3 tok/s
+== ours N=512 run 2
+prefill: 512 tokens, 531.4 tok/s (batched, chunk 1024; first call 385.4 tok/s; 694 MB scratch)
+decode: 200 tokens, 66.9 tok/s
+== ours N=512 run 3
+prefill: 512 tokens, 532.3 tok/s (batched, chunk 1024; first call 388.6 tok/s; 694 MB scratch)
+decode: 200 tokens, 67.1 tok/s
+== ours N=2048 run 1
+prefill: 2048 tokens, 548.4 tok/s (batched, chunk 1024; first call 500.0 tok/s; 1386 MB scratch)
+decode: 200 tokens, 64.2 tok/s
+== ours N=2048 run 2
+prefill: 2048 tokens, 548.1 tok/s (batched, chunk 1024; first call 500.8 tok/s; 1386 MB scratch)
+decode: 200 tokens, 64.7 tok/s
+== ours N=2048 run 3
+prefill: 2048 tokens, 548.1 tok/s (batched, chunk 1024; first call 495.1 tok/s; 1386 MB scratch)
+decode: 200 tokens, 66.1 tok/s
+== ours N=16000 run 1
+prefill: 16000 tokens, 500.2 tok/s (batched, chunk 1024; first call 494.3 tok/s; 1386 MB scratch)
+decode: 200 tokens, 57.7 tok/s
+== ours N=16000 run 2
+prefill: 16000 tokens, 500.3 tok/s (batched, chunk 1024; first call 494.1 tok/s; 1386 MB scratch)
+decode: 200 tokens, 57.8 tok/s
+== ours N=30000 run 1
+prefill: 30000 tokens, 462.7 tok/s (batched, chunk 1024; first call 449.4 tok/s; 1386 MB scratch)
+decode: 200 tokens, 52.7 tok/s
+== ours N=30000 run 2
+prefill: 30000 tokens, 464.1 tok/s (batched, chunk 1024; first call 460.8 tok/s; 1386 MB scratch)
+decode: 200 tokens, 52.6 tok/s
+== llama.cpp -fa 0 prefill 512/2048/16000 and decode 200 (r=3, 16000: r=2)
+| model                          |       size |     params | backend    | threads |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | BLAS,MTL   |       8 |   0 |           pp512 |        247.44 ± 0.47 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | BLAS,MTL   |       8 |   0 |          pp2048 |        228.80 ± 0.18 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | BLAS,MTL   |       8 |   0 |         pp16000 |        187.59 ± 0.03 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | BLAS,MTL   |       8 |   0 |           tg200 |         24.34 ± 0.04 |
+== llama.cpp -fa 1 prefill 512/2048/16000 and decode 200 (r=3, 16000: r=2)
+| model                          |       size |     params | backend    | threads |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --: | --------------: | -------------------: |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | BLAS,MTL   |       8 |   1 |           pp512 |        242.07 ± 0.30 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | BLAS,MTL   |       8 |   1 |          pp2048 |        213.25 ± 0.19 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | BLAS,MTL   |       8 |   1 |         pp16000 |        162.77 ± 0.02 |
+| inkling2_loop ?B Q4_K - Medium |  15.46 GiB |    26.07 B | BLAS,MTL   |       8 |   1 |           tg200 |         24.25 ± 0.11 |
+Now drawing from 'AC Power'
+DONE

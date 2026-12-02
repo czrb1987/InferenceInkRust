@@ -1,0 +1,11 @@
+== llama N=512
+"n_prompt": 512 "avg_ts": 241.271819 "stddev_ts": 0.185627 "samples_ts": [ 241.454, 241.083, 241.279 ] 
+== llama N=2048
+"n_prompt": 2048 "avg_ts": 212.404468 "stddev_ts": 0.132747 "samples_ts": [ 212.372, 212.291, 212.55 ] 
+== llama N=16000
+"n_prompt": 16000 "avg_ts": 156.139693 "stddev_ts": 4.957200 "samples_ts": [ 159.645, 152.634 ] 
+== llama N=30000
+"n_prompt": 30000 "avg_ts": 134.160456 "stddev_ts": 0.009509 "samples_ts": [ 134.167, 134.154 ] 
+== llama tg200 empty ctx
+"n_gen": 200 "avg_ts": 24.746370 "stddev_ts": 0.085859 "samples_ts": [ 24.7075, 24.6869, 24.8448 ] 
+DONE

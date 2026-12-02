@@ -1,0 +1,22 @@
+InferenceInkRust (crate `inkling-native`)
+Copyright 2026 the InferenceInkRust authors. Licensed under the MIT License (LICENSE-MIT) or the Apache License, Version 2.0 (LICENSE-APACHE),
+at your option.
+
+This is an independent implementation. It contains no source files copied from other projects. Its arithmetic
+follows, and was validated against, the following works:
+
+- mlx-vlm (https://github.com/Blaizzy/mlx-vlm), MIT License, Copyright (c) Prince Canuma — the MLX port of
+  Inkling 2 used as the numerical reference (golden tensors are produced with it by tools/dump_golden.py).
+  Parts of that port derive from Hugging Face Transformers, Apache License 2.0, Copyright the HuggingFace Team;
+  earlier versions of it also credited Neywa Labs Inc / Abdur Rahim (Apache License 2.0).
+- MLX (https://github.com/ml-explore/mlx), MIT License, Copyright (c) Apple Inc. — the 4-bit weight format read
+  by this engine.
+
+Inkling 2 Mini is a model by Thinking Machines Lab, Inc., released under the Apache License 2.0; see its model
+card for the use policy. "Inkling" is a name of Thinking Machines Lab. This project is not affiliated with,
+sponsored by or endorsed by Thinking Machines Lab, Apple, Hugging Face, or the authors of mlx-vlm.
+No model weights are distributed with this repository, with one exception: the test fixtures in
+tests/fixtures/oq3e_proj and tests/fixtures/oq3e_experts (about 2 MB) hold small slices of real tensors of
+mlx-community/Inkling-2-Mini-oQ3e-mtp (Apache License 2.0, a conversion of Inkling 2 Mini), cut and re-saved by
+tools/make_oq_fixtures.py so that the kernel tests can run against real data; tests/fixtures/oq3e_config holds
+that checkpoint's config.json.

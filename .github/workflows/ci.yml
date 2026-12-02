@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    # Apple Silicon runner: the engine is Metal-only. No checkpoint here, so the tests that need the
+    # model weights are reported as skipped (INKLING_SKIP_CHECKPOINT=1, see README "Tests").
+    runs-on: macos-15
+    env:
+      INKLING_SKIP_CHECKPOINT: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@1.92.0  # the version clippy is clean on; bump on purpose
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --release --all-targets -- -D warnings
+      - run: cargo test --release

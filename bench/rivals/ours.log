@@ -1,0 +1,33 @@
+== ours N=512 run 1
+prefill: 512 tokens, 531.6 tok/s (batched, chunk 1024; first call 101.8 tok/s; 694 MB scratch)
+decode: 200 tokens, 66.2 tok/s
+== ours N=512 run 2
+prefill: 512 tokens, 531.7 tok/s (batched, chunk 1024; first call 406.2 tok/s; 694 MB scratch)
+decode: 200 tokens, 66.7 tok/s
+== ours N=512 run 3
+prefill: 512 tokens, 532.5 tok/s (batched, chunk 1024; first call 407.5 tok/s; 694 MB scratch)
+decode: 200 tokens, 66.3 tok/s
+== ours N=2048 run 1
+prefill: 2048 tokens, 547.8 tok/s (batched, chunk 1024; first call 506.0 tok/s; 1386 MB scratch)
+decode: 200 tokens, 64.0 tok/s
+== ours N=2048 run 2
+prefill: 2048 tokens, 548.7 tok/s (batched, chunk 1024; first call 504.4 tok/s; 1386 MB scratch)
+decode: 200 tokens, 62.2 tok/s
+== ours N=2048 run 3
+prefill: 2048 tokens, 548.4 tok/s (batched, chunk 1024; first call 506.9 tok/s; 1386 MB scratch)
+decode: 200 tokens, 61.4 tok/s
+== ours N=16000 run 1
+prefill: 16000 tokens, 496.4 tok/s (batched, chunk 1024; first call 496.6 tok/s; 1386 MB scratch)
+decode: 200 tokens, 54.6 tok/s
+== ours N=16000 run 2
+prefill: 16000 tokens, 474.8 tok/s (batched, chunk 1024; first call 463.8 tok/s; 1386 MB scratch)
+decode: 200 tokens, 51.3 tok/s
+== ours N=30000 run 1
+prefill: 30000 tokens, 408.4 tok/s (batched, chunk 1024; first call 452.7 tok/s; 1386 MB scratch)
+decode: 200 tokens, 44.2 tok/s
+== ours N=30000 run 2
+prefill: 30000 tokens, 459.3 tok/s (batched, chunk 1024; first call 397.5 tok/s; 1386 MB scratch)
+decode: 200 tokens, 50.7 tok/s
+== llama decode at empty context (n=200, r=3)
+
+DONE

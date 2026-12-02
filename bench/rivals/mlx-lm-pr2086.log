@@ -1,0 +1,15 @@
+loaded: active 18.2 GB
+mlx-lm N=512 run1: prompt 512 tok @ 328.6 tok/s | gen 200 tok @ 21.3 tok/s | peak 21.0 GB | wall 11.0s
+text: 'along the river, noting depth, temperature and flow. Later analysis compared the readings with earlier years and found a slow but steady change. The survey team'
+mlx-lm N=512 run2: prompt 512 tok @ 355.1 tok/s | gen 200 tok @ 21.3 tok/s | peak 21.0 GB | wall 10.9s
+mlx-lm N=512 run3: prompt 512 tok @ 355.4 tok/s | gen 200 tok @ 21.2 tok/s | peak 21.0 GB | wall 10.9s
+mlx-lm N=2048 run1: prompt 2048 tok @ 411.4 tok/s | gen 200 tok @ 21.0 tok/s | peak 22.7 GB | wall 14.5s
+mlx-lm N=2048 run2: prompt 2048 tok @ 424.2 tok/s | gen 200 tok @ 21.0 tok/s | peak 22.7 GB | wall 14.4s
+mlx-lm N=2048 run3: prompt 2048 tok @ 417.7 tok/s | gen 200 tok @ 21.0 tok/s | peak 22.7 GB | wall 14.4s
+rc=0
+mlx-lm N=16000 run1: prompt 16000 tok @ 401.4 tok/s | gen 200 tok @ 20.1 tok/s | peak 23.1 GB | wall 49.8s
+mlx-lm N=16000 run2: prompt 16000 tok @ 400.1 tok/s | gen 200 tok @ 20.1 tok/s | peak 23.1 GB | wall 50.0s
+rc=0
+mlx-lm N=30000 run1: prompt 30000 tok @ 375.7 tok/s | gen 200 tok @ 19.1 tok/s | peak 23.6 GB | wall 90.3s
+mlx-lm N=30000 run2: prompt 30000 tok @ 376.5 tok/s | gen 200 tok @ 19.2 tok/s | peak 23.6 GB | wall 90.1s
+rc=0

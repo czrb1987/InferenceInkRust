@@ -1,0 +1,28 @@
+# build output
+/target
+__pycache__/
+.DS_Store
+
+# model weights and recorded tensors: never committed (golden/*.json stay, their tensors are regenerated)
+*.safetensors
+*.gguf
+*.bin
+*.npz
+*.pt
+*.pth
+*.onnx
+*.mlmodel
+# exception: the small real-tensor slices the oQ3e kernel tests read (about 2 MB, see NOTICE)
+!tests/fixtures/oq3e_*/*.safetensors
+
+# secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.claude/settings.local.json
+
+# local archives and logs of experiments
+*.log
+!bench/**/*.log

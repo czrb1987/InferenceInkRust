@@ -1,0 +1,48 @@
+== q4-aligned N=512 run 1
+prefill: 512 tokens, 533.6 tok/s (batched, chunk 1024; first call 138.9 tok/s; 694 MB scratch)
+decode: 200 tokens, 67.7 tok/s
+== oq3e-aligned N=512 run 1
+prefill: 512 tokens, 500.3 tok/s (batched, chunk 1024; first call 160.7 tok/s; 694 MB scratch)
+decode: 200 tokens, 56.4 tok/s
+== q4-aligned N=512 run 2
+prefill: 512 tokens, 532.9 tok/s (batched, chunk 1024; first call 399.8 tok/s; 694 MB scratch)
+decode: 200 tokens, 66.7 tok/s
+== oq3e-aligned N=512 run 2
+prefill: 512 tokens, 502.1 tok/s (batched, chunk 1024; first call 395.5 tok/s; 694 MB scratch)
+decode: 200 tokens, 56.2 tok/s
+== q4-aligned N=512 run 3
+prefill: 512 tokens, 533.1 tok/s (batched, chunk 1024; first call 402.0 tok/s; 694 MB scratch)
+decode: 200 tokens, 67.1 tok/s
+== oq3e-aligned N=512 run 3
+prefill: 512 tokens, 501.7 tok/s (batched, chunk 1024; first call 396.4 tok/s; 694 MB scratch)
+decode: 200 tokens, 55.8 tok/s
+== q4-aligned N=2048 run 1
+prefill: 2048 tokens, 547.1 tok/s (batched, chunk 1024; first call 502.6 tok/s; 1386 MB scratch)
+decode: 200 tokens, 63.1 tok/s
+== oq3e-aligned N=2048 run 1
+prefill: 2048 tokens, 518.6 tok/s (batched, chunk 1024; first call 483.6 tok/s; 1386 MB scratch)
+decode: 200 tokens, 53.6 tok/s
+== q4-aligned N=2048 run 2
+prefill: 2048 tokens, 546.6 tok/s (batched, chunk 1024; first call 500.3 tok/s; 1386 MB scratch)
+decode: 200 tokens, 63.5 tok/s
+== oq3e-aligned N=2048 run 2
+prefill: 2048 tokens, 519.2 tok/s (batched, chunk 1024; first call 485.6 tok/s; 1386 MB scratch)
+decode: 200 tokens, 53.4 tok/s
+== q4-aligned N=2048 run 3
+prefill: 2048 tokens, 547.9 tok/s (batched, chunk 1024; first call 505.3 tok/s; 1386 MB scratch)
+decode: 200 tokens, 64.1 tok/s
+== oq3e-aligned N=2048 run 3
+prefill: 2048 tokens, 520.3 tok/s (batched, chunk 1024; first call 486.3 tok/s; 1386 MB scratch)
+decode: 200 tokens, 53.1 tok/s
+== q4-aligned N=16000 run 1
+prefill: 16000 tokens, 479.1 tok/s (batched, chunk 1024; first call 461.8 tok/s; 1386 MB scratch)
+decode: 200 tokens, 56.1 tok/s
+== oq3e-aligned N=16000 run 1
+prefill: 16000 tokens, 476.9 tok/s (batched, chunk 1024; first call 472.0 tok/s; 1386 MB scratch)
+decode: 200 tokens, 48.1 tok/s
+== q4-aligned N=16000 run 2
+prefill: 16000 tokens, 500.1 tok/s (batched, chunk 1024; first call 493.5 tok/s; 1386 MB scratch)
+decode: 200 tokens, 56.1 tok/s
+== oq3e-aligned N=16000 run 2
+prefill: 16000 tokens, 477.1 tok/s (batched, chunk 1024; first call 472.4 tok/s; 1386 MB scratch)
+decode: 200 tokens, 47.9 tok/s
