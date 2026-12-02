@@ -7,6 +7,11 @@ On an M1 Max it decodes about **2.8× faster** than stock llama.cpp and mlx-lm, 
 fastest other figures published for this chip** (a llama.cpp fork, oMLX), while giving the same answers as the
 reference within the reference's own noise.
 
+![The built-in chat page answering a question, with the model's reasoning shown as it streams](docs/demo.gif)
+
+*Real time, not sped up: the release binary on an M1 Max, the chat page the engine serves at `http://127.0.0.1:8080/`.
+Recorded with `tools/record_demo.mjs`, which keeps each frame's real timestamp.*
+
 > Independent project. Not affiliated with or endorsed by Thinking Machines Lab (the makers of Inkling 2 Mini),
 > Apple, or the authors of mlx-vlm / mlx-lm / llama.cpp / oMLX / MTPLX. No model weights are included.
 
