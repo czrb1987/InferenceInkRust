@@ -12,6 +12,8 @@ reference within the reference's own noise.
 *Real time, not sped up: the release binary on an M1 Max, the chat page the engine serves at `http://127.0.0.1:8080/`.
 Recorded with `tools/record_demo.mjs`, which keeps each frame's real timestamp.*
 
+**Video:** [this engine and llama.cpp side by side on the same M1 Max, same prompt, real time (52 s)](https://youtu.be/WogSOVRmaC4).
+
 > Independent project. Not affiliated with or endorsed by Thinking Machines Lab (the makers of Inkling 2 Mini),
 > Apple, or the authors of mlx-vlm / mlx-lm / llama.cpp / oMLX / MTPLX. No model weights are included.
 
